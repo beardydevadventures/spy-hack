@@ -8,7 +8,7 @@ Run `npm test` to test the Mastermind scoring logic. To play locally, run `npm r
 
 ## Customising the mission
 
-All mission-specific content is in [`config.js`](./config.js). Change the agent name, mission title, timer, available colours, solution, hints, authentication question, accepted answers, final lock code, and story copy there.
+All mission-specific content is in [`config.js`](./config.js). Change the agent name, mission title, timer, available colours, solution, hints, final lock code, and story copy there.
 
 Colour IDs in `colourSequence` must match IDs in `availableColours`. Set `allowRepeatedColours` to `true` to permit repeated selections; duplicate scoring is fully supported. Keep `sequenceLength` and the solution length equal. The lock code is stored as an array of characters to avoid leaving it as one obvious plain-text string. This is light obfuscation only, not security.
 

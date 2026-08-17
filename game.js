@@ -28,7 +28,7 @@
   }
 
   const config = window.gameConfig;
-  const defaultState = { startedAt: null, guesses: [], hintsShown: 0, puzzleComplete: false, authenticated: false };
+  const defaultState = { startedAt: null, guesses: [], hintsShown: 0, puzzleComplete: false };
   let state = loadState();
   let selection = [];
   let timerId;
@@ -126,7 +126,7 @@
     document.body.classList.add("success-flash");
     $("#guess-feedback").textContent = "SEQUENCE ACCEPTED — DECRYPTING...";
     $("#transmit-button").disabled = true;
-    setTimeout(() => { document.body.classList.remove("success-flash"); showScreen("auth-screen"); $("#auth-answer").focus(); }, 1600);
+    setTimeout(() => { document.body.classList.remove("success-flash"); sound("granted"); revealReward(); }, 1600);
   }
   function transmit() {
     if (selection.length !== config.sequenceLength || state.puzzleComplete) return;
@@ -134,13 +134,6 @@
     state.guesses.push({ guess: [...selection], score }); save(); renderAttempts(); sound("send");
     if (score.positions === config.sequenceLength) completePuzzle();
     else { $("#guess-feedback").textContent = `SIGNAL MATCH: ${score.signals}  //  POSITION MATCH: ${score.positions}`; selection = []; renderSelection(); }
-  }
-  function authenticate(event) {
-    event.preventDefault();
-    const normalized = $("#auth-answer").value.trim().toLocaleLowerCase();
-    const accepted = config.authenticationAnswers.some((answer) => answer.trim().toLocaleLowerCase() === normalized);
-    if (!accepted) { sound("fail"); $("#auth-feedback").textContent = config.copy.wrongAnswer; $("#auth-answer").select(); return; }
-    state.authenticated = true; save(); sound("granted"); revealReward();
   }
   function revealReward() {
     showScreen("reward-screen");
@@ -153,7 +146,7 @@
   function init() {
     $("#agent-name").textContent = config.agentName; $("#mission-title").textContent = config.missionTitle;
     $("#mission-intro").textContent = config.copy.intro; $("#puzzle-instructions").textContent = config.copy.puzzleInstructions;
-    $("#auth-question").textContent = config.authenticationQuestion; $("#reward-message").textContent = config.copy.reward;
+    $("#reward-message").textContent = config.copy.reward;
     $("#channel-label").textContent = config.copy.channelLabel;
     config.availableColours.forEach((colour) => {
       const button = document.createElement("button"); button.type = "button"; button.className = "colour-button";
@@ -166,11 +159,9 @@
     $("#clear-button").addEventListener("click", () => { selection = []; renderSelection(); });
     $("#transmit-button").addEventListener("click", transmit);
     $("#hint-button").addEventListener("click", () => { if (state.hintsShown < config.hints.length) { state.hintsShown += 1; save(); renderHints(); sound("tap"); } });
-    $("#auth-form").addEventListener("submit", authenticate);
     $("#audio-toggle").addEventListener("click", () => { muted = !muted; $("#audio-toggle").textContent = `SOUND: ${muted ? "OFF" : "ON"}`; $("#audio-toggle").setAttribute("aria-pressed", String(muted)); if (!muted && audioContext) sound("tap"); });
     renderSelection(); renderAttempts(); renderHints();
-    if (state.authenticated) revealReward();
-    else if (state.puzzleComplete) showScreen("auth-screen");
+    if (state.puzzleComplete) revealReward();
     else if (state.startedAt) { showScreen("puzzle-screen"); startTimer(); }
   }
   init();
