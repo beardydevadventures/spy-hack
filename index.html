@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07100d">
+  <title>Classified Mission</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="terminal-shell">
+    <header class="topbar">
+      <div class="brand"><span class="status-dot"></span><span id="channel-label">ENCRYPTED CHANNEL</span></div>
+      <button class="icon-button" id="audio-toggle" type="button" aria-label="Mute sound" aria-pressed="false">SOUND: ON</button>
+    </header>
+
+    <section class="screen active" id="intro-screen" aria-labelledby="intro-title">
+      <div class="classification">CLASSIFIED // EYES ONLY</div>
+      <p class="eyebrow">INCOMING TRANSMISSION</p>
+      <h1 id="intro-title">AGENT IDENTIFIED</h1>
+      <div class="agent-card">
+        <span>OPERATIVE</span><strong id="agent-name"></strong>
+        <span>OPERATION</span><strong id="mission-title"></strong>
+      </div>
+      <p class="mission-copy" id="mission-intro"></p>
+      <button class="primary-button" id="begin-button" type="button"><span>BEGIN MISSION</span><span aria-hidden="true">→</span></button>
+      <p class="microcopy">SECURE CONNECTION READY <span class="blink">_</span></p>
+    </section>
+
+    <section class="screen" id="puzzle-screen" aria-labelledby="puzzle-title">
+      <div class="mission-header">
+        <div><p class="eyebrow">TIME REMAINING</p><div class="timer" id="timer">00:15:00</div></div>
+        <div class="threat"><span>THREAT</span><strong id="threat-level">LOW</strong></div>
+      </div>
+      <div class="warning" id="timer-warning" role="status" hidden>MISSION TIMER EXPIRED<br><strong>SECURITY RESPONSE ESCALATED</strong></div>
+
+      <div class="panel">
+        <p class="step-label">PHASE 01 / SIGNAL DECRYPTION</p>
+        <h2 id="puzzle-title">RECONSTRUCT THE SIGNAL</h2>
+        <p id="puzzle-instructions"></p>
+        <div class="sequence" id="current-sequence" aria-label="Current colour sequence"></div>
+        <div class="colour-grid" id="colour-controls" aria-label="Available colours"></div>
+        <div class="action-row">
+          <button class="primary-button" id="transmit-button" type="button" disabled>TRANSMIT</button>
+          <button class="secondary-button" id="clear-button" type="button">CLEAR</button>
+        </div>
+        <p class="feedback" id="guess-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel compact">
+        <div class="panel-heading"><h2>INTELLIGENCE LOG</h2><span id="attempt-count">0 ATTEMPTS</span></div>
+        <div class="attempts" id="attempts-list"><p class="empty-state">NO TRANSMISSIONS RECORDED</p></div>
+      </div>
+
+      <div class="hint-zone">
+        <button class="text-button" id="hint-button" type="button">REQUEST HINT</button>
+        <div id="hints-list" class="hints" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="progress-wrap"><span>DECRYPTION COMPLETE</span><div class="progress"><i></i></div><strong>100%</strong></div>
+      <div class="panel auth-panel">
+        <p class="step-label">PHASE 02 / IDENTITY VERIFICATION</p>
+        <h1 id="auth-title">SECURITY QUESTION</h1>
+        <p class="question" id="auth-question"></p>
+        <form id="auth-form">
+          <label for="auth-answer">ENTER RESPONSE</label>
+          <input id="auth-answer" name="answer" type="text" autocomplete="off" autocapitalize="sentences" required>
+          <button class="primary-button" type="submit">AUTHENTICATE</button>
+        </form>
+        <p class="feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="reward-screen" aria-labelledby="reward-title">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">IDENTITY CONFIRMED</p>
+      <h1 id="reward-title">ACCESS GRANTED</h1>
+      <p class="code-label">CONTAINER ACCESS SEQUENCE</p>
+      <div class="unlock-code" id="unlock-code" aria-label="Unlock code"></div>
+      <p class="mission-copy" id="reward-message"></p>
+      <div class="status-bank" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+  </main>
+  <script src="./config.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

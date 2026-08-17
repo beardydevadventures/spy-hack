@@ -1,0 +1,5 @@
+{
+  "name": "spy-puzzle-minigame",
+  "private": true,
+  "scripts": { "test": "node --test game.test.js", "serve": "python -m http.server 8000" }
+}
